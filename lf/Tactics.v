@@ -1055,25 +1055,17 @@ Proof.
   induction l.
   - intros. simpl in H. injection H as H1 H2.
     rewrite <- H1. rewrite <- H2. reflexivity.
-  - destruct x as (x, y).
-    destruct l1.
-    + intros. simpl in H. destruct (split l) in H. discriminate H.
+  - intros. destruct x as (x, y). destruct l1.
+    + simpl in H. destruct (split l) in H. discriminate H.
     + destruct l2.
-      * intros. simpl in H. destruct (split l) in H. discriminate H.
-      * intros. simpl.
-        assert(G: split l = (l1, l2)).
-        {
-          simpl in H. destruct (split l).
-          injection H as H1 H2 H3 H4.
-          rewrite H2. rewrite H4.
-          reflexivity.
-        }
-        simpl in H. destruct (split l).
-        injection H as H1 H2 H3 H4.
-        rewrite <- H1. rewrite <- H3. 
-        apply IHl in G. rewrite G.
-        reflexivity.
-  Qed.
+      * simpl in H. destruct (split l) in H. discriminate H.
+      * simpl in H. destruct (split l) eqn:eq. injection H as H1 H2 H3 H4.
+        rewrite <- H1. rewrite <- H3. simpl.
+        assert(G: (x2, y0) = (l1, l2)).
+        { rewrite H2. rewrite H4. reflexivity. }
+        apply IHl in G. rewrite G. reflexivity.
+Qed.
+        
         
 (** [] *)
 
